@@ -1,0 +1,9 @@
+{
+	admin off
+	auto_https disable_redirects
+}
+
+https://localhost:8443 {
+	tls /certs/cert.pem /certs/key.pem
+	reverse_proxy monitor:3005
+}

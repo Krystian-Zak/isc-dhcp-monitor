@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh the DHCP Monitor journal export
+
+[Timer]
+OnBootSec=45s
+OnUnitActiveSec=1min
+AccuracySec=15s
+Unit=dhcp-monitor-journal.service
+
+[Install]
+WantedBy=timers.target

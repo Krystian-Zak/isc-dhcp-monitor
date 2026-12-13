@@ -1,0 +1,49 @@
+# Runtime and secrets (keep actual state outside repo)
+.env
+.env.*
+!.env.example
+config.local.*
+secrets/
+credentials/
+state/
+data/
+instance/
+backups/
+*.db
+*.db-*
+*.sqlite*
+*.pem
+*.key
+*.crt
+*.cer
+*.csr
+*.p12
+*.pfx
+*.log
+*.pid
+*.sql
+*.sql.gz
+*.leases
+history.json
+# Build and test artifacts
+.coverage
+htmlcov/
+node_modules/
+dist/
+build/
+playwright-report/
+test-results/
+# Local/editor/archives
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.zip
+*.tar.gz
+*.tmp
+# Local deployment
+/config.json
+/deployment.local/
+*.ndjson
+*.sqlite3-*
+*.tgz

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "listen": { "host": "127.0.0.1", "port": 3005, "transport": "local" },
+  "stateDir": "/var/lib/dhcp-monitor",
+  "collection": {
+    "intervalSeconds": 15,
+    "retentionDays": 14,
+    "maxEvents": 50000,
+    "maxDatabaseMiB": 256,
+    "maxLeaseMiB": 16,
+    "warningPercent": 75,
+    "criticalPercent": 90
+  },
+  "sources": [
+    {
+      "id": "local",
+      "label": "Local DHCP",
+      "unit": "isc-dhcp-server.service",
+      "leases": "/var/lib/dhcp/dhcpd.leases",
+      "config": "/etc/dhcp/dhcpd.conf",
+      "includeRoots": ["/etc/dhcp"],
+      "reservations": []
+    }
+  ]
+}

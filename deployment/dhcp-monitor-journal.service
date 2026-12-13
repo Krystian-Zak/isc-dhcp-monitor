@@ -1,0 +1,26 @@
+[Unit]
+Description=Export a bounded ISC DHCP journal snapshot for DHCP Monitor
+
+[Service]
+Type=oneshot
+User=dhcp-monitor-export
+Group=dhcp-monitor
+SupplementaryGroups=systemd-journal
+EnvironmentFile=/etc/dhcp-monitor/journal.conf
+ExecStart=/bin/sh /opt/dhcp-monitor/current/deployment/journal-export.sh
+NoNewPrivileges=true
+PrivateNetwork=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX
+UMask=0027
+ReadWritePaths=/var/lib/dhcp-monitor-export
+LimitFSIZE=4194304
+TimeoutStartSec=20s
+MemoryMax=128M

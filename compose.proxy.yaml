@@ -1,0 +1,41 @@
+# Use with compose.yaml. The proxy is the only service with a host port.
+services:
+  monitor:
+    ports: !reset []
+    networks:
+      - monitor_backend
+  proxy:
+    image: caddy:${DHCP_MONITOR_CADDY_TAG:-2-alpine}
+    user: "${DHCP_MONITOR_UID:-10001}:${DHCP_MONITOR_GID:-10001}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:${DHCP_MONITOR_PROXY_PORT:-8443}:8443"
+    environment:
+      XDG_DATA_HOME: /tmp/caddy-data
+      XDG_CONFIG_HOME: /tmp/caddy-config
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777
+    volumes:
+      - type: bind
+        source: ./deployment/Caddyfile.example
+        target: /etc/caddy/Caddyfile
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ${DHCP_MONITOR_PROXY_TLS_DIR:-./deployment.local/proxy-tls}
+        target: /certs
+        read_only: true
+        bind: { create_host_path: false }
+    networks:
+      default:
+      monitor_backend:
+        ipv4_address: 172.30.53.2
+    restart: unless-stopped
+networks:
+  monitor_backend:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.53.0/29

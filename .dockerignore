@@ -1,0 +1,15 @@
+**
+!package.json
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+!src/
+!src/*.js
+!public/
+!public/*.css
+!public/*.html
+!public/*.js
+!public/*.svg
+!public/locales/
+!public/locales/*.json
+!scripts/
+!scripts/healthcheck.js

@@ -1,0 +1,34 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.24.0"
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: npm test
+      - run: npm audit --audit-level=high
+      - run: |
+          sh -n deployment/install-native.sh
+          sh -n deployment/journal-export.sh
+          sh -n scripts/compose-smoke.sh
+      - run: npx --no-install playwright-core install chromium
+      - run: npm run test:browser
+      - run: npm run release:archive
+      - name: Build and start Compose from a restrictive archive extraction
+        run: sh scripts/compose-smoke.sh

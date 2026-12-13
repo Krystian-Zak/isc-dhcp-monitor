@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "listen": {
+    "host": "0.0.0.0",
+    "port": 3005,
+    "transport": "tls",
+    "allowedHosts": ["127.0.0.1:3005", "localhost:3005"],
+    "cert": "/etc/dhcp-monitor/tls/cert.pem",
+    "key": "/etc/dhcp-monitor/tls/key.pem"
+  },
+  "stateDir": "/var/lib/dhcp-monitor",
+  "sources": [{
+    "id": "local",
+    "label": "Local DHCP",
+    "leases": "/inputs/leases/dhcpd.leases",
+    "config": "/inputs/config/dhcpd.conf",
+    "includeRoots": ["/inputs/config"]
+  }]
+}

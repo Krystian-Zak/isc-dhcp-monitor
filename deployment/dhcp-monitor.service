@@ -1,0 +1,38 @@
+[Unit]
+Description=DHCP Monitor for ISC DHCPv4
+After=network.target
+
+[Service]
+Type=simple
+User=dhcp-monitor
+Group=dhcp-monitor
+WorkingDirectory=/opt/dhcp-monitor/current
+ExecStart=/usr/bin/node /opt/dhcp-monitor/current/src/cli.js serve --config /etc/dhcp-monitor/config.json
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=18s
+UMask=0077
+StateDirectory=dhcp-monitor
+StateDirectoryMode=0700
+ProtectSystem=strict
+ProtectHome=true
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectClock=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+AmbientCapabilities=
+LockPersonality=true
+TasksMax=64
+MemoryMax=768M
+LimitNOFILE=512
+
+[Install]
+WantedBy=multi-user.target

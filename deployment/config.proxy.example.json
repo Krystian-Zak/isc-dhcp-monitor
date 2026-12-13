@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "listen": {
+    "host": "0.0.0.0",
+    "port": 3005,
+    "transport": "proxy",
+    "allowedHosts": ["localhost:8443"],
+    "trustedProxies": ["172.30.53.2"]
+  },
+  "stateDir": "/var/lib/dhcp-monitor",
+  "sources": [
+    { "id": "local", "label": "Local DHCP", "config": "/inputs/config/dhcpd.conf", "leases": "/inputs/leases/dhcpd.leases" }
+  ]
+}

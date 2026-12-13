@@ -1,0 +1,22 @@
+{
+  "name": "dhcp-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A modern, lightweight, self-hosted monitoring dashboard for ISC DHCPv4 with lease tracking, failover monitoring, event history and Docker support.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24.24.0 <25"
+  },
+  "scripts": {
+    "demo": "node src/cli.js demo",
+    "start": "node src/cli.js serve",
+    "check": "node scripts/check.js",
+    "test": "node --test \"test/*.test.js\"",
+    "test:browser": "node scripts/browser-check.js",
+    "release:archive": "node scripts/pack.js"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}
