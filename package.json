@@ -17,6 +17,6 @@
     "release:archive": "node scripts/pack.js"
   },
   "devDependencies": {
-    "playwright-core": "1.66.0"
+    "playwright-core": "1.66.1"
   }
 }
